@@ -1,0 +1,8 @@
+{
+	"appId": "com.hisabmitra.app",
+	"appName": "HisabMitra",
+	"webDir": "dist",
+	"android": {
+		"allowMixedContent": true
+	}
+}

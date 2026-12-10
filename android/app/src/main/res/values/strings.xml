@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HisabMitra</string>
+    <string name="title_activity_main">HisabMitra</string>
+    <string name="package_name">com.hisabmitra.app</string>
+    <string name="custom_url_scheme">com.hisabmitra.app</string>
+</resources>

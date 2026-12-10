@@ -1,0 +1,351 @@
+{
+  "entities": {
+    "BusinessProfile": {
+      "title": "BusinessProfile",
+      "description": "Store settings, language, security PIN hash, role, custom categories/couriers, and invoice numbering.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 250 },
+        "memoPrefix": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "tokenPrefix": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "nextMemoSeq": { "type": "number" },
+        "nextTokenSeq": { "type": "number" },
+        "language": { "type": "string", "enum": ["bn", "en"] },
+        "activeRole": { "type": "string", "enum": ["admin", "staff"] },
+        "pinHash": { "type": "string", "maxLength": 128 },
+        "customIncomeCategories": { "type": "array" },
+        "customExpenseCategories": { "type": "array" },
+        "customCouriers": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "shopName", "ownerName", "phone", "address",
+        "memoPrefix", "tokenPrefix", "nextMemoSeq", "nextTokenSeq",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "AccountWallet": {
+      "title": "AccountWallet",
+      "description": "Cash, Bank, bKash, Nagad, Rocket or custom wallet account.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "accountType": { "type": "string", "enum": ["cash", "bank", "bkash", "nagad", "rocket", "custom"] },
+        "accountNumber": { "type": "string", "maxLength": 60 },
+        "balance": { "type": "number" },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "accountType", "accountNumber", "balance", "isDefault", "createdAt", "updatedAt"]
+    },
+    "AccountTransfer": {
+      "title": "AccountTransfer",
+      "description": "Transfer between accounts without affecting income or expense totals.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromAccountId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromAccountName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "toAccountId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toAccountName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "amount": { "type": "number" },
+        "transferDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fromAccountId", "fromAccountName", "toAccountId", "toAccountName", "amount", "transferDate", "note", "createdAt", "updatedAt"]
+    },
+    "PartyProfile": {
+      "title": "PartyProfile",
+      "description": "Customer or supplier directory profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "partyType": { "type": "string", "enum": ["customer", "supplier"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 250 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "partyType", "name", "phone", "address", "notes", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory item with purchase/retail/wholesale prices, batch, expiry, and damage tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sku": { "type": "string", "maxLength": 40 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "purchasePrice": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "wholesalePrice": { "type": "number" },
+        "stockQty": { "type": "number" },
+        "reorderLevel": { "type": "number" },
+        "batchNumber": { "type": "string", "maxLength": 60 },
+        "expiryDate": { "type": "string", "maxLength": 10 },
+        "damagedQty": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "sku", "category", "unit", "purchasePrice", "salePrice", "stockQty", "reorderLevel", "createdAt", "updatedAt"]
+    },
+    "StockReceive": {
+      "title": "StockReceive",
+      "description": "Incoming stock purchase batch linked to a product.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "receiveNo": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "supplierName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "supplierPhone": { "type": "string", "maxLength": 30 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "quantity": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "bkash", "nagad", "rocket", "bank", "due"] },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "receivedDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "receiveNo", "supplierName", "supplierPhone", "productId", "productName", "unit", "quantity", "unitCost", "totalCost", "paidAmount", "dueAmount", "paymentMethod", "receivedDate", "note", "createdAt", "updatedAt"]
+    },
+    "SaleMemo": {
+      "title": "SaleMemo",
+      "description": "Sales invoice with credit due status, delivery charge, COGS, return support, and token.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memoNo": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "tokenNo": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "itemsSummary": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "itemCount": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "cogsTotal": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "dueDate": { "type": "string", "maxLength": 10 },
+        "paymentMethod": { "type": "string", "enum": ["cash", "bkash", "nagad", "rocket", "bank", "due"] },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "paymentStatus": { "type": "string", "enum": ["paid", "partial", "due", "returned"] },
+        "tokenStatus": { "type": "string", "enum": ["queued", "ready", "delivered", "cancelled"] },
+        "isReturned": { "type": "boolean" },
+        "saleDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memoNo", "tokenNo", "customerName", "customerPhone", "itemsSummary", "itemCount", "subtotal", "discount", "totalAmount", "paidAmount", "dueAmount", "paymentMethod", "paymentStatus", "tokenStatus", "saleDate", "note", "createdAt", "updatedAt"]
+    },
+    "SaleLineItem": {
+      "title": "SaleLineItem",
+      "description": "Individual product line item belonging to a SaleMemo.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "saleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "quantity": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "lineTotal": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "saleId", "productId", "productName", "unit", "quantity", "unitPrice", "lineTotal", "createdAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Customer due collection or supplier due payout.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "paymentNo": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "direction": { "type": "string", "enum": ["in", "out"] },
+        "referenceType": { "type": "string", "enum": ["sale", "receive", "general", "courier", "salary"] },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "referenceNo": { "type": "string", "maxLength": 40 },
+        "partyName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "partyPhone": { "type": "string", "maxLength": 30 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["cash", "bkash", "nagad", "rocket", "bank"] },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "paymentDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "paymentNo", "direction", "referenceType", "referenceId", "referenceNo", "partyName", "partyPhone", "amount", "method", "paymentDate", "note", "createdAt", "updatedAt"]
+    },
+    "LedgerEntry": {
+      "title": "LedgerEntry",
+      "description": "Income and expense ledger record with account link and receipt reference.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["cash", "bkash", "nagad", "rocket", "bank"] },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "accountName": { "type": "string", "maxLength": 80 },
+        "entryDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "entryTime": { "type": "string", "maxLength": 10 },
+        "referenceNo": { "type": "string", "maxLength": 40 },
+        "receiptRef": { "type": "string", "maxLength": 300 },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "type", "category", "title", "amount", "method", "entryDate", "referenceNo", "note", "createdAt", "updatedAt"]
+    },
+    "CourierShipment": {
+      "title": "CourierShipment",
+      "description": "Courier parcel dispatch, COD tracking, charges, and settlement reconciliation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "saleId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "deliveryAddress": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "productDetails": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "productValue": { "type": "number" },
+        "courierProvider": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "consignmentId": { "type": "string", "maxLength": 80 },
+        "bookingDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "deliveryDate": { "type": "string", "maxLength": 10 },
+        "deliveryCharge": { "type": "number" },
+        "codAmount": { "type": "number" },
+        "codCharge": { "type": "number" },
+        "expectedSettlement": { "type": "number" },
+        "actualReceived": { "type": "number" },
+        "settlementDate": { "type": "string", "maxLength": 10 },
+        "isSettled": { "type": "boolean" },
+        "returnRestocked": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["ORDER CREATED", "READY", "HANDED OVER", "IN TRANSIT", "DELIVERED", "FAILED", "RETURNED"]
+        },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "orderId", "customerName", "customerPhone", "deliveryAddress",
+        "productDetails", "productValue", "courierProvider", "consignmentId",
+        "bookingDate", "deliveryCharge", "codAmount", "codCharge",
+        "expectedSettlement", "actualReceived", "isSettled", "returnRestocked",
+        "status", "note", "createdAt", "updatedAt"
+      ]
+    },
+    "ManufacturingBatch": {
+      "title": "ManufacturingBatch",
+      "description": "Production batch tracking raw materials, labor, overheads, unit cost, and stock output.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "batchNo": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "supplierName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "productionDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "rawMaterialNote": { "type": "string", "maxLength": 300 },
+        "rawMaterialCost": { "type": "number" },
+        "laborCost": { "type": "number" },
+        "utilityCost": { "type": "number" },
+        "packagingCost": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "producedQty": { "type": "number" },
+        "costPerUnit": { "type": "number" },
+        "estimatedSaleValue": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "batchNo", "productId", "productName", "supplierName",
+        "productionDate", "rawMaterialNote", "rawMaterialCost", "laborCost",
+        "utilityCost", "packagingCost", "totalCost", "producedQty",
+        "costPerUnit", "estimatedSaleValue", "createdAt", "updatedAt"
+      ]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Staff profile, monthly salary, advance payments, and due salary.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "roleTitle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "monthlySalary": { "type": "number" },
+        "advancePaid": { "type": "number" },
+        "totalPaid": { "type": "number" },
+        "joinedDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "roleTitle", "phone", "monthlySalary", "advancePaid", "totalPaid", "joinedDate", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable activity trail for edits, deletions, returns, and transfers.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 120 },
+        "actorRole": { "type": "string", "enum": ["admin", "staff"] },
+        "action": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "entityType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "actorEmail", "actorRole", "action", "entityType", "entityId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/businesses/{businessId}": { "schema": { "$ref": "#/entities/BusinessProfile" }, "description": "Business settings and preferences." },
+    "/accounts/{accountId}": { "schema": { "$ref": "#/entities/AccountWallet" }, "description": "Cash, Bank, and Mobile Banking wallet accounts." },
+    "/accountTransfers/{transferId}": { "schema": { "$ref": "#/entities/AccountTransfer" }, "description": "Inter-account balance transfers." },
+    "/parties/{partyId}": { "schema": { "$ref": "#/entities/PartyProfile" }, "description": "Customer and supplier directory." },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Inventory items and valuation." },
+    "/stockReceives/{receiveId}": { "schema": { "$ref": "#/entities/StockReceive" }, "description": "Stock purchase/receive batches." },
+    "/sales/{saleId}": { "schema": { "$ref": "#/entities/SaleMemo" }, "description": "Sales invoices, credit dues, and tokens." },
+    "/sales/{saleId}/items/{itemId}": { "schema": { "$ref": "#/entities/SaleLineItem" }, "description": "Line items for sales invoices." },
+    "/payments/{paymentId}": { "schema": { "$ref": "#/entities/PaymentRecord" }, "description": "Payments received and paid." },
+    "/ledgerEntries/{entryId}": { "schema": { "$ref": "#/entities/LedgerEntry" }, "description": "Income and expense ledger records." },
+    "/couriers/{shipmentId}": { "schema": { "$ref": "#/entities/CourierShipment" }, "description": "Courier shipments and COD settlements." },
+    "/manufacturingBatches/{batchId}": { "schema": { "$ref": "#/entities/ManufacturingBatch" }, "description": "Manufacturing batch cost and yield." },
+    "/employees/{employeeId}": { "schema": { "$ref": "#/entities/Employee" }, "description": "Employee salary and advance payroll." },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable security and accounting audit log." }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "হিসাবমিত্র — ব্যবসায়িক হিসাব, স্টক ও সেল টোকেন মেমো",
+  "description": "ব্যবসায়িক আয়-ব্যয় হিসাব, পণ্য স্টক, স্টক রিসিভ, পেমেন্ট কালেকশন এবং সেল টোকেন ও মেমো ব্যবস্থাপনার সম্পূর্ণ অ্যাপ্লিকেশন।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
